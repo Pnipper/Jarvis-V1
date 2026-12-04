@@ -12,7 +12,7 @@ Jarvis V1 is a voice-interactive AI assistant that can communicate, learn, adapt
 
 ## Download & install (Windows)
 1. Install [Python 3](https://www.python.org/downloads/).
-2. Download **Jarvis-V1.zip** from the [latest release](https://github.com/Pnipper/Jarvis-V1-The-Uncensored-AI-Brain/releases/latest) and unzip it.
+2. Download **Jarvis-V1.zip** from the [latest release](https://github.com/Pnipper/Jarvis-V1/releases/latest) and unzip it.
 3. Double-click **Start Jarvis.bat**. Jarvis opens in your browser.
 4. Open **Settings** and set up at least one brain:
    - **Online:** paste your Anthropic API key.
