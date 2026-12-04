@@ -86,7 +86,7 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
   </div>
   <div class="brains" role="radiogroup" aria-label="Choose a brain">
     <button class="brain-btn" role="radio" data-brain="claude" aria-checked="true"><b>Claude Sonnet 5.5</b><small id="subClaude">cloud</small></button>
-    <button class="brain-btn" role="radio" data-brain="local" aria-checked="false"><b>Local &middot; Uncensored</b><small id="subLocal">on this PC</small></button>
+    <button class="brain-btn" role="radio" data-brain="local" aria-checked="false"><b>Local &middot; Private</b><small id="subLocal">on this PC</small></button>
   </div>
   <div id="notice" role="status"></div>
   <div id="log" aria-live="polite"></div>
@@ -120,10 +120,10 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
   <label>Quick pick for the local model
     <select id="fPreset">
       <option value="">Choose a preset...</option>
-      <option value="huihui_ai/qwen3-abliterated:8b">Qwen3 8B uncensored - best for an 8 GB graphics card (about 5 GB)</option>
-      <option value="huihui_ai/qwen3-abliterated:4b">Qwen3 4B uncensored - lighter and faster</option>
-      <option value="dolphin-llama3:8b">Dolphin Llama 3 8B uncensored (about 4.7 GB)</option>
-      <option value="dolphin-phi">Dolphin Phi uncensored - tiny (about 1.6 GB)</option>
+      <option value="huihui_ai/qwen3-abliterated:8b">Qwen3 8B - best for an 8 GB graphics card (about 5 GB)</option>
+      <option value="huihui_ai/qwen3-abliterated:4b">Qwen3 4B - lighter and faster</option>
+      <option value="dolphin-llama3:8b">Dolphin Llama 3 8B (about 4.7 GB)</option>
+      <option value="dolphin-phi">Dolphin Phi - tiny (about 1.6 GB)</option>
     </select>
   </label>
   <div class="hint">To install it, open Command Prompt and run: <code id="pullCmd">ollama pull huihui_ai/qwen3-abliterated:8b</code></div>
