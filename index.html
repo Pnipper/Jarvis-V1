@@ -223,12 +223,12 @@ function speak(text, force){
 function stopSpeaking(){ speakToken++; if (synth) synth.cancel(); if (document.body.dataset.state === 'speaking') done(); }
 
 /* ---------- speech in ---------- */
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let rec = null;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let rec = null, lastMicError = '';
 if (!SR){ $('#mic').disabled = true; $('#handsFree').disabled = true; $('#mic').title = 'Voice input needs Chrome or Edge'; }
 function startRec(m){
   if (!SR || listening) return;
   mode = m; rec = new SR(); rec.lang = navigator.language || 'en-US'; rec.interimResults = true; rec.continuous = (m === 'wake');
-  rec.onstart = () => { listening = true; $('#mic').classList.add('on'); if (!busy && document.body.dataset.state !== 'speaking') setState('listening'); };
+  rec.onstart = () => { listening = true; lastMicError = ''; $('#mic').classList.add('on'); if (!busy && document.body.dataset.state !== 'speaking') setState('listening'); };
   rec.onresult = e => {
     let interim = '', fin = '';
     for (let i = e.resultIndex; i < e.results.length; i++){ const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t; else interim += t; }
@@ -236,14 +236,25 @@ function startRec(m){
     if (fin) handleFinal(fin);
   };
   rec.onerror = e => {
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed'){ addMsg('error', 'The microphone is blocked. Click the lock icon in the address bar and allow the microphone.'); handsFree = false; $('#handsFree').checked = false; }
+    const why = {
+      'not-allowed': 'The microphone is blocked. Click the lock icon in the address bar and allow the microphone.',
+      'service-not-allowed': 'This browser does not allow voice input here. Use Chrome or Edge.',
+      'audio-capture': 'No microphone was found. Check that your mic is plugged in, not muted (Sound Deck has a mic mute), and chosen in Windows Sound settings under Input.',
+      'network': 'Voice input could not reach the speech service. It needs an internet connection and Chrome or Edge (Brave, Opera and Firefox do not support it).',
+      'language-not-supported': 'Voice input does not support your browser language. Set the browser language to English.'
+    }[e.error];
+    if (why){
+      if (lastMicError !== e.error) addMsg('error', why);
+      lastMicError = e.error;
+      if (e.error !== 'network'){ handsFree = false; $('#handsFree').checked = false; }
+    }
   };
   rec.onend = () => {
     listening = false; $('#mic').classList.remove('on');
     if (!busy && document.body.dataset.state === 'listening') setState('idle');
     if (handsFree) scheduleWake();
   };
-  try{ rec.start(); }catch(e){ listening = false; }
+  try{ rec.start(); }catch(e){ listening = false; addMsg('error', 'Voice input could not start: ' + (e.message || e)); }
 }
 function pauseListening(){ clearTimeout(restartTimer); if (rec && listening){ try{ rec.abort(); }catch(e){} } }
 function resumeListening(){ if (handsFree && !busy) scheduleWake(); }
@@ -286,6 +297,10 @@ document.querySelectorAll('.brain-btn').forEach(b => b.onclick = () => setBrain(
 $('#voiceOn').checked = voiceOn;
 $('#voiceOn').onchange = e => { voiceOn = e.target.checked; localStorage.setItem('jarvis_voice', voiceOn ? 'on' : 'off'); if (!voiceOn) stopSpeaking(); };
 $('#handsFree').onchange = e => { handsFree = e.target.checked; awaiting = false; if (handsFree){ stopSpeaking(); scheduleWake(); } else { pauseListening(); } };
+// Browsers can restore a ticked Hands-free box after a reload; make Jarvis match what the box shows.
+function syncHandsFree(){ handsFree = !!(SR && $('#handsFree').checked); awaiting = false; if (handsFree) scheduleWake(); }
+window.addEventListener('pageshow', syncHandsFree);
+syncHandsFree();
 $('#clear').onclick = () => { history = []; log.innerHTML = ''; addMsg('jarvis', 'Chat cleared.', 'System'); };
 
 /* ---------- settings ---------- */
