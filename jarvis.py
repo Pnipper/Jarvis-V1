@@ -33,7 +33,7 @@ DEFAULTS = {
     "local_keep_alive": "30m",
     "local_think": False,
     "user_name": "",
-    "port": 8765,
+    "port": 8766,  # 8765 belongs to Sound Deck
     "max_history": 24,
     "max_tokens": 1024,
 }
@@ -60,6 +60,8 @@ def read_file_cfg():
 def effective_cfg():
     cfg = dict(DEFAULTS)
     cfg.update(read_file_cfg())
+    if int(cfg.get("port", 8766)) == 8765:  # older Jarvis shared Sound Deck's port
+        cfg["port"] = 8766
     if not str(cfg.get("anthropic_api_key", "")).strip():
         cfg["anthropic_api_key"] = os.environ.get("ANTHROPIC_API_KEY", "")
     return cfg
@@ -314,7 +316,7 @@ def main():
     try:
         server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     except OSError:
-        print(f"Port {port} is already in use. Is JARVIS already running in another window?")
+        print(f"Port {port} is already in use. Is JARVIS already running in another window? (Sound Deck uses 8765, Jarvis uses 8766.)")
         sys.exit(1)
     url = f"http://127.0.0.1:{port}"
     print("JARVIS is online.")
