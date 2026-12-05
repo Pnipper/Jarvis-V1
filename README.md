@@ -14,6 +14,7 @@ Jarvis V1 is a voice-interactive AI assistant that can communicate, learn, adapt
 1. Install [Python 3](https://www.python.org/downloads/).
 2. Download **Jarvis-V1.zip** from the [latest release](https://github.com/Pnipper/Jarvis-V1/releases/latest) and unzip it.
 3. Double-click **Start Jarvis.bat**. Jarvis opens in your browser.
+   - Optional: double-click **Create Desktop Shortcut.bat** for a desktop shortcut with the JV-1 logo.
 4. Open **Settings** and set up at least one brain:
    - **Online:** paste your Anthropic API key.
    - **Offline:** install [Ollama](https://ollama.com), pull a model (for example `ollama pull huihui_ai/qwen3-abliterated:8b`), and enter its name.

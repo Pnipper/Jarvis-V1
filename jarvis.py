@@ -243,6 +243,11 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path in ("/", "/index.html"):
             return self._send(200, (BASE / "index.html").read_bytes(), "text/html; charset=utf-8")
+        if path in ("/icon.png", "/favicon.ico"):
+            name, ctype = ("icon.png", "image/png") if path == "/icon.png" else ("jarvis.ico", "image/x-icon")
+            f = BASE / name
+            if f.exists():
+                return self._send(200, f.read_bytes(), ctype)
         if path == "/api/status":
             return self._send(200, status())
         return self._send(404, {"error": "Not found"})
