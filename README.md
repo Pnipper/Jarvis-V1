@@ -19,3 +19,7 @@ Jarvis V1 is a voice-interactive AI assistant that can communicate, learn, adapt
    - **Offline:** install [Ollama](https://ollama.com), pull a model (for example `ollama pull huihui_ai/qwen3-abliterated:8b`), and enter its name.
 
 Your settings, including the API key, are saved in `config.json` next to `jarvis.py`. That file is never uploaded, so don't share it.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
